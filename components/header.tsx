@@ -1,13 +1,18 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHomepage = pathname === "/"
 
+  
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY
@@ -29,9 +34,10 @@ export function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-250 ${
-        isScrolled || isOpen
+        isHomepage ? (isScrolled || isOpen)
           ? "bg-white backdrop-blur-md shadow-md"
           : "bg-transparent"
+        : "bg-white backdrop-blur-md shadow-md"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +46,7 @@ export function Header() {
             href="/"
             className="text-2xl font-bold bg-linear-to-r from-accent to-primary bg-clip-text text-transparent"
           >
-            BYTE
+            <Image src="/images/logo.png" alt="BYTE" width={100} height={100} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -50,7 +56,7 @@ export function Header() {
                 key={link.label}
                 href={link.href}
                 className={`text-sm font-medium transition-colors duration-200
-                ${isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-white/80"}`}
+                ${isHomepage ? (isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-white/80") : "text-foreground hover:text-primary"}`}
               >
                 {link.label}
               </a>
@@ -71,7 +77,7 @@ export function Header() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className={`md:hidden p-2 transition-colors ${
-              isScrolled || isOpen ? "text-foreground" : "text-white"
+              isHomepage ? (isScrolled || isOpen ? "text-foreground" : "text-white") : "text-foreground"
             }`}
             aria-label="Toggle menu"
           >
