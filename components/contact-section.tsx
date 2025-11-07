@@ -4,8 +4,10 @@ import type React from "react"
 
 import { Mail, Phone, MapPin, Send } from "lucide-react"
 import { useState } from "react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 export function ContactSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,7 +31,11 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section
+      id="contact"
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 bg-secondary/30 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-2 mb-4 bg-primary/20 text-primary rounded-full text-sm font-medium">

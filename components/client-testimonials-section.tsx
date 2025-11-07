@@ -1,6 +1,7 @@
 "use client"
 
 import { Star } from "lucide-react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const testimonials = [
   {
@@ -11,7 +12,7 @@ const testimonials = [
       "BYTE đã biến ý tưởng của chúng tôi thành hiện thực. Đội ngũ chuyên nghiệp, hiểu rõ thị trường và luôn sẵn sàng hỗ trợ. Chúng tôi rất hài lòng với kết quả.",
     rating: 5,
     company: "FinTech Startup X",
-    image: "/professional-headshot.jpg",
+    image: "/images/professional-headshot.jpg",
   },
   {
     id: 2,
@@ -21,7 +22,7 @@ const testimonials = [
       "Giải pháp cloud của BYTE đã giúp chúng tôi tiết kiệm hàng tỷ đồng hàng năm. Hiệu suất cải thiện đáng kể, uptime gần 100%. Đối tác đáng tin cậy của chúng tôi.",
     rating: 5,
     company: "E-commerce Platform",
-    image: "/business-woman.jpg",
+    image: "/images/business-woman.jpg",
   },
   {
     id: 3,
@@ -31,7 +32,7 @@ const testimonials = [
       "Hệ thống HR mà BYTE xây dựng hoàn toàn đáp ứng yêu cầu phức tạp của chúng tôi. Dễ sử dụng, tích hợp tốt, hỗ trợ tuyệt vời. Sẽ tiếp tục hợp tác lâu dài.",
     rating: 5,
     company: "Tập đoàn 500+ nhân viên",
-    image: "/corporate-executive.jpg",
+    image: "/images/corporate-executive.jpg",
   },
   {
     id: 4,
@@ -41,13 +42,18 @@ const testimonials = [
       "BYTE không chỉ là nhà phát triển, họ là đối tác chiến lược. Luôn lắng nghe, đưa ra những gợi ý tuyệt vời và thực hiện đúng tiến độ. Rất giới.",
     rating: 5,
     company: "Tech Startup",
-    image: "/startup-founder.jpg",
+    image: "/images/startup-founder.jpg",
   },
 ]
 
 export function ClientTestimonialsSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8">
+    <section
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-2 mb-4 bg-primary/20 text-primary rounded-full text-sm font-medium">
@@ -81,7 +87,7 @@ export function ClientTestimonialsSection() {
               {/* Author */}
               <div className="flex items-center gap-4 pt-6 border-t border-border">
                 <img
-                  src={testimonial.image || "/placeholder.svg"}
+                  src={testimonial.image}
                   alt={testimonial.name}
                   className="w-12 h-12 rounded-full object-cover"
                 />

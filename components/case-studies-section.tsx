@@ -1,5 +1,7 @@
 "use client"
 
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
+
 const caseStudies = [
   {
     id: 1,
@@ -9,7 +11,7 @@ const caseStudies = [
     solution: "Phát triển ứng dụng React Native với backend microservices, tích hợp blockchain và AI fraud detection",
     result: "Ra mắt trong 4 tháng, đạt 100K users, tăng doanh thu 300% so với dự tính",
     metrics: ["100K+ Users", "+300% Revenue", "4 Months to Launch"],
-    image: "/fintech-dashboard.jpg",
+    image: "/images/fintech-dashboard.jpg",
   },
   {
     id: 2,
@@ -19,7 +21,7 @@ const caseStudies = [
     solution: "Thiết kế lại kiến trúc cloud, tối ưu database, triển khai caching layer và auto-scaling policies",
     result: "Giảm chi phí 60%, tăng uptime lên 99.99%, cải thiện response time 80%",
     metrics: ["60% Cost Reduction", "99.99% Uptime", "80% Faster"],
-    image: "/cloud-infrastructure.jpg",
+    image: "/images/cloud-infrastructure.jpg",
   },
   {
     id: 3,
@@ -29,13 +31,18 @@ const caseStudies = [
     solution: "Phát triển nền tảng HR custom với workflow automation, integration với accounting, real-time analytics",
     result: "Giảm thời gian xử lý nhân sự 70%, tăng employee satisfaction, tiết kiệm hơn 500 triệu đồng/năm",
     metrics: ["70% Time Saved", "+45% Satisfaction", "500M+ Savings/Year"],
-    image: "/hr-management-system.jpg",
+    image: "/images/hr-management-system.jpg",
   },
 ]
 
 export function CaseStudiesSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 bg-secondary/30 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-2 mb-4 bg-primary/20 text-primary rounded-full text-sm font-medium">
@@ -59,7 +66,7 @@ export function CaseStudiesSection() {
               {/* Image */}
               <div className={`aspect-video overflow-hidden ${index % 2 === 1 ? "lg:order-2" : ""}`}>
                 <img
-                  src={study.image || "/placeholder.svg"}
+                  src={study.image}
                   alt={study.title}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />

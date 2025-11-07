@@ -9,7 +9,6 @@ const font = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "BYTE - Tech Agency",
   description: "Công ty công nghệ hàng đầu cung cấp các giải pháp phần mềm toàn diện",
-  generator: "v0.app",
 }
 
 export default function RootLayout({
@@ -21,7 +20,7 @@ export default function RootLayout({
     <html lang="vi">
       <body className={`${font.className} antialiased`}>
         <Header />
-        <main className="pt-16">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client"
 
 import { Code, Shield, Zap, Users, Rocket, TrendingUp } from "lucide-react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const features = [
   {
@@ -36,8 +37,13 @@ const features = [
 ]
 
 export function FeaturesSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-primary/5 to-transparent">
+    <section
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-transparent via-primary/5 to-transparent scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">Tại sao chọn BYTE?</h2>

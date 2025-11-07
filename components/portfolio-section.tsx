@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink, Code } from "lucide-react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const portfolioItems = [
   {
@@ -9,7 +10,7 @@ const portfolioItems = [
     title: "E-commerce Platform",
     category: "Web Development",
     description: "Nền tảng thương mại điện tử đầy đủ tính năng với tích hợp thanh toán và quản lý kho hàng",
-    image: "/ecommerce-platform.jpg",
+    image: "/images/ecommerce-platform.jpg",
     technologies: ["Next.js", "React", "Node.js", "MongoDB"],
     link: "#",
     github: "#",
@@ -19,7 +20,7 @@ const portfolioItems = [
     title: "Mobile Fitness App",
     category: "Mobile Apps",
     description: "Ứng dụng di động theo dõi sức khỏe và tập luyện với AI coaching",
-    image: "/fitness-mobile-app.jpg",
+    image: "/images/fitness-mobile-app.jpg",
     technologies: ["React Native", "Firebase", "Machine Learning"],
     link: "#",
     github: "#",
@@ -29,7 +30,7 @@ const portfolioItems = [
     title: "Analytics Dashboard",
     category: "Analytics & BI",
     description: "Dashboard phân tích dữ liệu thời gian thực với visualizations cao cấp",
-    image: "/analytics-dashboard.png",
+    image: "/images/analytics-dashboard.png",
     technologies: ["React", "D3.js", "Python", "PostgreSQL"],
     link: "#",
     github: "#",
@@ -39,7 +40,7 @@ const portfolioItems = [
     title: "Cloud Management System",
     category: "Cloud Solutions",
     description: "Hệ thống quản lý hạ tầng đám mây với tự động hóa triển khai",
-    image: "/cloud-management-system.jpg",
+    image: "/images/cloud-management-system.jpg",
     technologies: ["Kubernetes", "Docker", "AWS", "Terraform"],
     link: "#",
     github: "#",
@@ -49,7 +50,7 @@ const portfolioItems = [
     title: "CMS Platform",
     category: "Web Development",
     description: "Hệ thống quản lý nội dung mạnh mẽ cho các trang web quy mô lớn",
-    image: "/cms-platform.jpg",
+    image: "/images/cms-platform.jpg",
     technologies: ["Next.js", "Strapi", "PostgreSQL", "Redis"],
     link: "#",
     github: "#",
@@ -59,7 +60,7 @@ const portfolioItems = [
     title: "Security Audit Tools",
     category: "Cybersecurity",
     description: "Công cụ kiểm tra bảo mật tự động với báo cáo chi tiết",
-    image: "/security-audit-tools.jpg",
+    image: "/images/security-audit-tools.jpg",
     technologies: ["Python", "Cybersecurity", "OWASP", "Docker"],
     link: "#",
     github: "#",
@@ -70,12 +71,17 @@ const categories = ["Tất cả", "Web Development", "Mobile Apps", "Cloud Solut
 
 export function PortfolioSection() {
   const [selectedCategory, setSelectedCategory] = useState("Tất cả")
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
 
   const filteredItems =
     selectedCategory === "Tất cả" ? portfolioItems : portfolioItems.filter((item) => item.category === selectedCategory)
 
   return (
-    <section id="portfolio" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section
+      id="portfolio"
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-2 mb-4 bg-primary/20 text-primary rounded-full text-sm font-medium">
@@ -114,15 +120,15 @@ export function PortfolioSection() {
               style={{ animationDelay: `${index * 50}ms` }}
             >
               {/* Image */}
-              <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20">
+              <div className="relative aspect-video overflow-hidden bg-linear-to-br from-primary/20 to-accent/20">
                 <img
-                  src={item.image || "/placeholder.svg"}
+                  src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                 />
 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                   <div className="p-4 w-full flex gap-2">
                     <a
                       href={item.link}
@@ -135,7 +141,7 @@ export function PortfolioSection() {
                       href={item.github}
                       className="flex-1 flex items-center justify-center gap-2 bg-secondary text-foreground border border-border py-2 rounded hover:bg-secondary/80 transition-colors text-sm font-medium"
                     >
-                      <Github size={16} />
+                      <Code size={16} />
                       Code
                     </a>
                   </div>

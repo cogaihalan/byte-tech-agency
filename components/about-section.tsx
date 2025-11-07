@@ -1,6 +1,7 @@
 "use client"
 
 import { CheckCircle } from "lucide-react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const stats = [
   { number: "500+", label: "Dự án hoàn thành" },
@@ -17,8 +18,14 @@ const highlights = [
 ]
 
 export function AboutSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section
+      id="about"
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 bg-secondary/30 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left side - Content */}
@@ -37,7 +44,7 @@ export function AboutSection() {
             <div className="space-y-3 mb-8">
               {highlights.map((highlight, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <CheckCircle size={20} className="text-accent mt-1 flex-shrink-0" />
+                  <CheckCircle size={20} className="text-accent mt-1 shrink-0" />
                   <span className="text-foreground">{highlight}</span>
                 </div>
               ))}
@@ -56,8 +63,8 @@ export function AboutSection() {
 
           {/* Right side - Image */}
           <div className="relative">
-            <div className="aspect-square rounded-xl bg-gradient-to-br from-primary/20 via-secondary to-accent/20 overflow-hidden border border-border/50">
-              <img src="/team-working-together-in-modern-office.jpg" alt="BYTE Team" className="w-full h-full object-cover" />
+            <div className="aspect-square rounded-xl bg-linear-to-br from-primary/20 via-secondary to-accent/20 overflow-hidden border border-border/50">
+              <img src="/images/team-working-together-in-modern-office.jpg" alt="BYTE Team" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-4 -right-4 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
           </div>

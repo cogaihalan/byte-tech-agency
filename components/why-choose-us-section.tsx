@@ -1,6 +1,7 @@
 "use client"
 
 import { Award, Lightbulb, Users, Zap, Target, Heart } from "lucide-react"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const reasons = [
   {
@@ -36,8 +37,14 @@ const reasons = [
 ]
 
 export function WhyChooseUsSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
-    <section id="why-us" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section
+      id="why-us"
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 scroll-animate ${hasIntersected ? "visible" : ""}`}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-2 mb-4 bg-primary/20 text-primary rounded-full text-sm font-medium">

@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react"
 import Link from "next/link"
+import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 
 const pricingPlans = [
   {
@@ -54,10 +55,13 @@ const pricingPlans = [
 ]
 
 export function PricingSection() {
+  const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 })
+
   return (
     <section
       id="pricing"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 via-transparent to-secondary/30"
+      ref={ref}
+      className={`py-8 md:py-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-primary/5 via-transparent to-secondary/30 scroll-animate ${hasIntersected ? "visible" : ""}`}
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
@@ -77,12 +81,12 @@ export function PricingSection() {
               key={index}
               className={`relative rounded-lg overflow-hidden transition-all duration-300 ${
                 plan.highlighted
-                  ? "md:scale-105 bg-gradient-to-b from-primary/20 to-accent/10 border-2 border-primary"
+                  ? "md:scale-105 bg-linear-to-b from-primary/20 to-accent/10 border-2 border-primary"
                   : "bg-secondary/40 border border-border hover:border-primary/50"
               }`}
             >
               {plan.highlighted && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent to-primary" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-accent to-primary" />
               )}
 
               <div className="p-8">
@@ -97,7 +101,7 @@ export function PricingSection() {
                 </div>
 
                 <Link
-                  href="#contact"
+                  href="contact"
                   className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 text-center block mb-8 ${
                     plan.highlighted
                       ? "bg-primary text-primary-foreground hover:bg-primary/90"
@@ -110,7 +114,7 @@ export function PricingSection() {
                 <div className="space-y-3">
                   {plan.features.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <Check size={20} className="text-accent mt-0.5 flex-shrink-0" />
+                      <Check size={20} className="text-accent mt-0.5 shrink-0" />
                       <span className="text-foreground text-sm">{feature}</span>
                     </div>
                   ))}
